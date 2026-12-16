@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| LoRA | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.621 mean over 2 seeds (range 0.614 - 0.629) |
+| LoRA | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.624 mean over 4 seeds (range 0.614 - 0.637) |
 
 ## Method
 
@@ -22,6 +22,8 @@ Paper: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models, ICLR 2022 
 |---|---|---|---|---|---|---|---|
 | lora_r8 | 777 | pass | mAP50_FL36C | 0.629 | 2.327 -> 0.791 | 0.31 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=108.400, peak_vram_gb=0.630 |
 | lora_r8_s778 | 778 | pass | mAP50_FL36C | 0.614 | 2.048 -> 0.767 | 0.30 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=104.400, peak_vram_gb=0.630 |
+| lora_r8_s779 | 779 | pass | mAP50_FL36C | 0.617 | 3.638 -> 0.805 | 0.29 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=102.000, peak_vram_gb=0.630 |
+| lora_r8_s780 | 780 | pass | mAP50_FL36C | 0.637 | 1.513 -> 0.781 | 0.30 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=102.900, peak_vram_gb=0.630 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -34,7 +36,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python det_train.py --method lora --name lora_r8 --epochs 10 --lr 0.0001 --init $P2_ROOT/results/base_fp32/model.pth
