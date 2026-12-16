@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "lora_r8_adapter.pth",
+      "run": "lora_r8",
+      "sha256": "5ec18c1a5cdbea033e7a61106526d7ec81235c6ebcdee14a75f4e944e5ee66e3",
+      "bytes": 1271121
+    }
+  ]
+}
