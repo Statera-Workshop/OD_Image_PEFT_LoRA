@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| LoRA | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.573 mean over 8 seeds (range 0.123 - 0.684) |
+| LoRA | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.577 mean over 10 seeds (range 0.123 - 0.684) |
 
 ## Method
 
@@ -28,6 +28,8 @@ Paper: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models, ICLR 2022 
 | lora_r8_s782 | 782 | pass | mAP50_FL36C | 0.604 | 6.204 -> 0.831 | 0.29 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=100.300, peak_vram_gb=0.630 |
 | lora_r8_s783 | 783 | pass | mAP50_FL36C | 0.123 | 6.131 -> 2.484 | 0.29 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=101.700, peak_vram_gb=0.630 |
 | lora_r8_s784 | 784 | pass | mAP50_FL36C | 0.676 | 1.652 -> 0.760 | 0.29 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=101.800, peak_vram_gb=0.630 |
+| lora_r8_s785 | 785 | pass | mAP50_FL36C | 0.514 | 2.156 -> 0.896 | 0.29 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=102.300, peak_vram_gb=0.630 |
+| lora_r8_s786 | 786 | pass | mAP50_FL36C | 0.675 | 3.012 -> 0.744 | 0.29 | map50_fl36c_zero_shot=0.000, trainable_pct=2.110, sec_per_epoch=101.500, peak_vram_gb=0.630 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
